@@ -1,0 +1,22 @@
+{
+  "name": "buyright",
+  "version": "0.1.0",
+  "private": true,
+  "description": "「买对」决策型购物助手 - AI 帮你买对东西",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "ant-design-vue": "^4.2.6",
+    "axios": "^1.11.0",
+    "pinia": "^2.2.6",
+    "vue": "^3.4.21",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "vite": "^5.2.8"
+  }
+}
