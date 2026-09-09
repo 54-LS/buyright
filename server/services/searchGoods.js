@@ -65,7 +65,8 @@ function searchGoods(opts = {}) {
   let list = [...goods]
 
   if (keyword) list = list.filter((g) => matchesKeyword(g, keyword))
-  if (category) list = list.filter((g) => str(g, 'category') === category)
+  // 品类用「包含」匹配:模型可能传「手表」而库里叫「智能手表」,精确匹配会漏
+  if (category) list = list.filter((g) => str(g, 'category').includes(category) || category.includes(str(g, 'category')))
   if (scenario) list = list.filter((g) => (g.scenario || []).some((s) => s.includes(scenario)))
   if (maxPrice != null) list = list.filter((g) => g.price <= maxPrice)
   if (minRating != null) list = list.filter((g) => (g.rating || 0) >= minRating)
@@ -73,6 +74,31 @@ function searchGoods(opts = {}) {
   if (sort === 'price_asc') list.sort((a, b) => a.price - b.price)
   else if (sort === 'rating') list.sort((a, b) => (b.rating || 0) - (a.rating || 0))
   else list.sort((a, b) => (b.sales || 0) - (a.sales || 0)) // 默认按销量
+
+  // ---- 容错:搜不到就逐级放宽条件 ----
+  // 模型传参往往不准(如 category 传「手表」、scenario 传「送礼」),导致过度过滤。
+  // 预算 maxPrice 是核心硬约束,始终保留;其余条件搜不到时逐级放宽。
+  if (list.length === 0) {
+    // 第 1 级:去掉 scenario(场景词最容易猜错)
+    if (scenario) {
+      list = goods.filter(
+        (g) =>
+          (!keyword || matchesKeyword(g, keyword)) &&
+          (!category || str(g, 'category').includes(category) || category.includes(str(g, 'category'))) &&
+          (maxPrice == null || g.price <= maxPrice) &&
+          (minRating == null || (g.rating || 0) >= minRating)
+      )
+    }
+    // 第 2 级:再去掉 category(保留 keyword + 预算)
+    if (list.length === 0 && category) {
+      list = goods.filter(
+        (g) =>
+          (!keyword || matchesKeyword(g, keyword)) &&
+          (maxPrice == null || g.price <= maxPrice) &&
+          (minRating == null || (g.rating || 0) >= minRating)
+      )
+    }
+  }
 
   // 统一输出结构:给前端/模型一个稳定 schema(兼容 mock 和真实数据)
   const picked = list.slice(0, limit).map((g) => ({

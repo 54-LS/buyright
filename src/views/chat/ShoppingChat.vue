@@ -6,6 +6,22 @@
         <span class="logo">买对</span>
         <span class="subtitle">AI 决策型<span class="product-type">数码产品</span>购物助手 · 说需求,帮你买对</span>
       </div>
+      <a-button v-if="!isLoggedIn" class="login-trigger" type="primary" @click="loginOpen = true">登录</a-button>
+      <a-dropdown v-else>
+        <a class="login-user" @click.prevent>
+           {{ user.username }}
+        </a>
+        <template #overlay>
+          <a-menu>
+            <a-menu-item>
+              <a href="javascript:;">个人中心</a>
+            </a-menu-item>
+            <a-menu-item>
+              <a href="javascript:;" @click="layoutHandler">退出登录</a>
+            </a-menu-item>
+          </a-menu>
+        </template>
+      </a-dropdown>
     </header>
 
     <!-- 核心对话区 -->
@@ -60,27 +76,51 @@
       </div>
       <p class="input-hint">输入需求,AI 会先查真实商品库,再给你带真实价格的推荐</p>
     </footer>
+
+    <LoginDialog
+      v-model:open="loginOpen"
+      :mode="loginMode"
+      @login="handleLogin"
+      @register="handleRegister"
+      @mode-change="loginMode = $event"
+    />
   </div>
 </template>
 
 <script setup>
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
 import ProductCard from '@/components/ProductCard.vue'
+import LoginDialog from '@/components/LoginDialog.vue'
 import { fetchChatAnswer } from '@/api/agent'
+import { useUserStore } from '@/stores/user'
+import { message,Modal } from 'ant-design-vue'
 
+const userStore = useUserStore()
+const { user,isLoggedIn } = storeToRefs(userStore)
 const inputText = ref('')
 const loading = ref(false)
+const loginOpen = ref(false)
+const loginMode = ref('login')
 const messages = ref([]) // { role: 'user'|'assistant', reply: string, products?: [] }
 const msgArea = ref(null)
 
 const suggestions = [
   '预算 800 美元以内,推荐一款 iPhone',
   '帮我挑一台 1000 美元以内的 MacBook',
-  '想买个 Apple Watch 送人,预算 300 美元'
+  '想买个 手表 送人,预算 5000 美元'
 ]
+
+onMounted(() => {
+  userStore.restoreUser()
+})
 
 // 发送一条消息
 async function handleSend() {
+  if (!isLoggedIn.value) {
+    message.error('未登录！请先登录')
+    return
+  }
   const text = inputText.value.trim()
   if (!text || loading.value) return
 
@@ -105,8 +145,53 @@ async function handleSend() {
 
 // 供快捷按钮直接发送
 function send(text) {
+  if (!isLoggedIn.value) {
+    message.error('未登录！请先登录')
+    return
+  }
   inputText.value = text
   handleSend()
+}
+
+// 登录
+async function handleLogin(credentials) {
+  try {
+    await userStore.login(credentials.account, credentials.credential)
+    message.success(`欢迎回来, ${user.value.username}`)
+    loginOpen.value = false
+  } catch (err) {
+    const failure = err.response?.data
+    const errorMessage = failure?.msg || err.message || '登录失败,请稍后再试'
+    message.error(errorMessage)
+  }
+}
+
+// 注册成功后回到登录页,由用户主动登录
+async function handleRegister(credentials) {
+  try {
+    await userStore.register(credentials.account, credentials.credential)
+    loginMode.value = 'login'
+    message.success('注册成功,请登录')
+  } catch (err) {
+    const failure = err.response?.data
+    const errorMessage = failure?.msg || err.message || '注册失败,请稍后再试'
+    message.error(errorMessage)
+  }
+}
+
+// 退出登录
+async function layoutHandler(){
+  Modal.confirm({
+    title: '提示',
+    content: '确定要退出登录吗',
+    okText:'确定',
+    cancelText:'取消',
+    onOk() {
+      userStore.logout()
+      message.success('退出登录成功')
+    },
+    onCancel() {},
+  });
 }
 
 // 让对话区自动滚到底部
@@ -127,10 +212,19 @@ function scrollToBottom() {
 
 /* 顶部 */
 .chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   background: #fff;
   padding: 14px 24px;
   border-bottom: 1px solid #eee;
   flex-shrink: 0;
+}
+.login-trigger {
+  flex-shrink: 0;
+}
+.login-user {
+  padding-right:10px;
 }
 .brand .logo {
   font-size: 20px;

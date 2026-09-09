@@ -12,8 +12,11 @@ require('dotenv').config()
 
 const express = require('express')
 const cors = require('cors')
+const cookieParser = require('cookie-parser')
 
 const { searchGoods } = require('./services/searchGoods')
+const authRouter = require('./auth/auth')
+const { requireAuth } = require('./auth/auth')
 
 // 有真实 Key → 优先用 Kimi function calling;否则用 mock(本地规则版)
 const useKimi = !!process.env.KIMI_API_KEY
@@ -23,8 +26,20 @@ const { agentChat: mockAgentChat } = require('./agent/mockAgent')
 const app = express()
 const PORT = process.env.PORT || 3002
 
-app.use(cors()) // 开发阶段放开跨域
+// 跨域:允许前端地址,并开启 credentials(否则浏览器不会保存/发送 Cookie)
+const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173'
+app.use(
+  cors({
+    origin: CLIENT_ORIGIN, // 明确指定前端来源
+    credentials: true, // 允许携带 Cookie(关键!)
+  })
+)
 app.use(express.json())
+app.use(cookieParser())
+
+// ---------- 登录认证路由 ----------
+// POST /api/auth/register | POST /api/auth/login | POST /api/auth/logout | GET /api/auth/me
+app.use('/api/auth', authRouter)
 
 // ---------- 商品检索(确定性) ----------
 // GET /api/goods/search?keyword=伞&category=雨具&scenario=雨天通勤&maxPrice=150&sort=sales&limit=3
@@ -47,10 +62,10 @@ app.get('/api/goods/search', (req, res) => {
   res.json({ code: 200, msg: '查询成功', data })
 })
 
-// ---------- Agent 对话 ----------
+// ---------- Agent 对话(需登录)----------
 // POST /api/agent/chat   body: { messages: [{ role, content }] }
-// 兼容两种入参:直接传 text 字符串,或传 messages 数组(取最后一条 user)
-app.post('/api/agent/chat', async (req, res) => {
+// 需要 Cookie 里带登录 token(见 auth),否则 401
+app.post('/api/agent/chat', requireAuth, async (req, res) => {
   try {
     const body = req.body || {}
     let userText = ''

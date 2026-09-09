@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "u_admin",
+      "username": "admin",
+      "salt": "3e899bd6660da600f63a0e3fccfde8b8",
+      "passwordHash": "d128a238f8f1c1aab22ae75ff6bb5a5a7acc05c59025113dc20707d1cf6fcdbef05e785b7bb205b12ca5a93a76a906d171193bcb61be94affce56ad78c756d8d",
+      "createdAt": "2026-09-09T01:21:26.926Z"
+    },
+    {
+      "id": "u_c02b4c18cd25",
+      "username": "zhangsan",
+      "salt": "9596d5fa081ccf0fdeae0a31aae294ec",
+      "passwordHash": "0f169780ac129bdc36b7e1e3072fa08a8d3b6f8e9c96ff7c0d9c7eb7f3fa53dd8916d5d6689e3174f315cffaab9119f93bee8ad2c7cd824b1eb7cb3233164596",
+      "createdAt": "2026-09-09T09:50:47.909Z"
+    }
+  ]
+}

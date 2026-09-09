@@ -42,15 +42,16 @@ const tools = [
           category: {
             type: 'string',
             description:
-              '商品品类(中文),本库实际有的品类为:手机、笔记本、平板、耳机、智能手表、相机、电视、游戏(主机)、音响、数码配件。不在这些范围请勿传,靠 keyword 兜底'
+              '商品品类(中文)。注意:手表对应「智能手表」;库中品类为:手机、笔记本、平板、耳机、智能手表、相机。拿不准就传 keyword,别硬猜品类'
           },
           scenario: {
             type: 'string',
-            description: '使用场景,如 办公、学习、游戏、送礼、通勤'
+            description:
+              '使用场景,仅当用户明确提到 办公/学习/游戏/运动 时才传;像「送人/礼物/日常」这类请勿传,避免过滤过头'
           },
           maxPrice: {
             type: 'number',
-            description: '预算上限(注意:商品以美元 USD 计价,按美元数值传,如 800 表示 $800)'
+            description: '预算上限(注意:商品以美元 USD 计价,按美元数值传,如 5000 表示 $5000)'
           },
           minRating: {
             type: 'number',
