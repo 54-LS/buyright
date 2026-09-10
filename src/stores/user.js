@@ -60,6 +60,10 @@ export const useUserStore = defineStore('user', () => {
 		}
 	}
 
+	function clearUser() {
+		user.value = null
+	}
+
 	return {
 		user,
 		loading,
@@ -67,6 +71,7 @@ export const useUserStore = defineStore('user', () => {
 		login,
 		register,
 		restoreUser,
-		logout
+		logout,
+		clearUser
 	}
 })

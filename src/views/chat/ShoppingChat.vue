@@ -64,6 +64,7 @@
           size="large"
           placeholder="例如:预算 800 美元以内,推荐一款 iPhone"
           @pressEnter="handleSend"
+          :disabled="loading"
         />
         <a-button
           type="primary"
@@ -88,7 +89,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import ProductCard from '@/components/ProductCard.vue'
 import LoginDialog from '@/components/LoginDialog.vue'
@@ -111,8 +112,24 @@ const suggestions = [
   '想买个 手表 送人,预算 5000 美元'
 ]
 
-onMounted(() => {
-  userStore.restoreUser()
+function handleUnauthorized() {
+  userStore.clearUser()
+  loginMode.value = 'login'
+  loginOpen.value = true
+  message.warning('登录已失效,请重新登录')
+}
+
+onMounted(async() => {
+  window.addEventListener('auth:unauthorized', handleUnauthorized)
+  await userStore.restoreUser()
+  if( !isLoggedIn.value){
+    loginMode.value = 'login'
+    loginOpen.value = true
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('auth:unauthorized', handleUnauthorized)
 })
 
 // 发送一条消息
