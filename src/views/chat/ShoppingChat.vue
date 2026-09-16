@@ -109,7 +109,7 @@ const msgArea = ref(null)
 const suggestions = [
   '预算 800 美元以内,推荐一款 iPhone',
   '帮我挑一台 1000 美元以内的 MacBook',
-  '想买个 手表 送人,预算 5000 美元'
+  '想买个相机送人,预算 5000 美元'
 ]
 
 function handleUnauthorized() {

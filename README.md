@@ -12,9 +12,13 @@
 
 ## 页面展示
 
-![image-20260910121455253](C:/Users/86151/AppData/Roaming/Typora/typora-user-images/image-20260910121455253.png)
 
-![image-20260910121508829](C:/Users/86151/AppData/Roaming/Typora/typora-user-images/image-20260910121508829.png)
+
+![页面展示1](assets/image-20260910121508829.png)
+
+![页面展示1](assets/image-20260910121455253.png)
+
+![页面展示1](assets/image-20260916160841745.png)
 
 ## 功能一览
 
@@ -58,7 +62,7 @@ npm run dev
 试着问:
 - 预算 800 美元以内,推荐一款 iPhone
 - 帮我挑一台 1000 美元以内的 MacBook
-- 想买个手表送人,预算 5000 美元
+- 想买个相机送人,预算 5000 美元
 
 > 配置了 `KIMI_API_KEY` 时,回答由**真实 Kimi Function Calling** 生成;未配置或调用出错则自动退回本地 `mockAgent`,前端体验一致,方便离线演示。
 
