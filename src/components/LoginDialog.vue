@@ -143,12 +143,12 @@ function submitRegister() {
 
 <style scoped>
 .dialog-mask { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(28, 30, 32, .28); backdrop-filter: blur(7px); }
-.login-dialog { position: relative; display: grid; grid-template-columns: 377px minmax(380px, 1fr); width: min(862px, 100%); min-height: 505px; overflow: hidden; border-radius: 15px; background: #fff; box-shadow: 0 22px 60px rgba(35, 28, 20, .2); }
-.dialog-art { position: relative; overflow: hidden; padding: 62px 42px 0; background: #fff8f0; }
-.dialog-art::before { position: absolute; top: 0; left: 0; width: 96px; height: 96px; border-radius: 0 0 100% 0; background: #fff; content: ''; }
-.art-brand { position: relative; z-index: 1; color: #17191b; font-size: 47px; font-weight: 900; line-height: 1; }
+.login-dialog { position: relative; display: grid; grid-template-columns: 377px minmax(380px, 1fr); width: min(862px, 100%); min-height: 505px; overflow: hidden; border-radius: 15px; background: var(--app-surface); box-shadow: 0 22px 60px rgba(35, 28, 20, .2); }
+.dialog-art { position: relative; overflow: hidden; padding: 62px 42px 0; background: var(--app-soft-bg); }
+.dialog-art::before { position: absolute; top: 0; left: 0; width: 96px; height: 96px; border-radius: 0 0 100% 0; background: var(--app-surface); content: ''; }
+.art-brand { position: relative; z-index: 1; color: var(--app-text); font-size: 47px; font-weight: 900; line-height: 1; }
 .art-brand span { color: #FF4D4F; }
-.dialog-art p { position: relative; z-index: 1; margin-top: 13px; color: #4c4a48; font-size: 17px; letter-spacing: 7px; }
+.dialog-art p { position: relative; z-index: 1; margin-top: 13px; color: var(--app-text-secondary); font-size: 17px; letter-spacing: 7px; }
 .art-scene { position: absolute; right: -4px; bottom: 18px; left: 0; height: 245px; }
 .blue-character, .yellow-character, .orange-character { position: absolute; border: 6px solid #111; }
 .blue-character { bottom: 31px; left: -39px; width: 116px; height: 170px; border-radius: 60% 48% 48% 65%; background: #05c9eb; transform: rotate(25deg); }
@@ -161,14 +161,14 @@ function submitRegister() {
 .close-button { position: absolute; top: 22px; right: 21px; z-index: 2; width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; }
 .close-button span { position: absolute; top: 13px; left: 3px; width: 20px; height: 2px; background: #8d8d8d; transform: rotate(45deg); }.close-button span + span { transform: rotate(-45deg); }
 .dialog-content { padding: 53px 69px 33px; }.login-tabs { display: flex; gap: 34px; margin-bottom: 43px; }
-.tab-button, .form-links button { border: 0; background: transparent; cursor: pointer; }.tab-button { padding: 0 0 10px; color: #777; font-size: 17px; }.tab-button.active { color: #17191b; font-weight: 700; }.tab-button.active::after { display: block; width: 28px; height: 3px; margin: 8px auto -11px; border-radius: 3px; background: #FF4D4F; content: ''; }
+.tab-button, .form-links button { border: 0; background: transparent; cursor: pointer; }.tab-button { padding: 0 0 10px; color: var(--app-text-secondary); font-size: 17px; }.tab-button.active { color: var(--app-text); font-weight: 700; }.tab-button.active::after { display: block; width: 28px; height: 3px; margin: 8px auto -11px; border-radius: 3px; background: #FF4D4F; content: ''; }
 .login-form { display: grid; gap: 14px; }.field { display: block; }
-:deep(.form-input.ant-input) { box-sizing: border-box; width: 100%; height: 47px; padding: 0 18px; border: 1px solid #ededed; border-radius: 8px; background: #fff; outline: 0; color: #333; font-family: inherit; font-size: 16px; font-weight: 400; line-height: 45px; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
+:deep(.form-input.ant-input) { box-sizing: border-box; width: 100%; height: 47px; padding: 0 18px; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-input-bg); outline: 0; color: var(--app-text); font-family: inherit; font-size: 16px; font-weight: 400; line-height: 45px; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
 :deep(.form-input.ant-input:hover), :deep(.form-input.ant-input:focus) { border-color: #ff754b; box-shadow: 0 0 0 3px rgba(255, 121, 0, .1); }
 :deep(.form-input.ant-input::placeholder) { color: #bfbfbf; }
-:deep(.password-input.ant-input-affix-wrapper) { box-sizing: border-box; width: 100%; height: 47px; padding: 0 12px 0 18px; border: 1px solid #ededed; border-radius: 8px; background: #fff; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
+:deep(.password-input.ant-input-affix-wrapper) { box-sizing: border-box; width: 100%; height: 47px; padding: 0 12px 0 18px; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-input-bg); box-shadow: none; transition: border-color .2s, box-shadow .2s; }
 :deep(.password-input.ant-input-affix-wrapper:hover), :deep(.password-input.ant-input-affix-wrapper:focus-within) { border-color: #ff754b; box-shadow: 0 0 0 3px rgba(255, 121, 0, .1); }
-:deep(.password-input .ant-input) { box-sizing: border-box; height: 45px; padding: 0; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: #333; font-family: inherit; font-size: 16px; font-weight: 400; line-height: 45px; }
+:deep(.password-input .ant-input) { box-sizing: border-box; height: 45px; padding: 0; border: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--app-text); font-family: inherit; font-size: 16px; font-weight: 400; line-height: 45px; }
 :deep(.form-input.ant-input::placeholder), :deep(.password-input .ant-input::placeholder) { color: #bfbfbf; font-size: 16px; font-weight: 400; }
 :deep(.password-input .ant-input-suffix) { padding-right: 12px; color: #8d8d8d; }
 .error-message { margin: -4px 0 -2px; color: #e44f38; font-size: 12px; }.submit-button { height: 47px; margin-top: 26px; border: 0; border-radius: 8px; background: #191c1f; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }.submit-button:hover { background: #FF4D4F; transform: translateY(-1px); }

@@ -6,22 +6,27 @@
         <span class="logo">买对</span>
         <span class="subtitle">AI 决策型<span class="product-type">数码产品</span>购物助手 · 说需求,帮你买对</span>
       </div>
-      <a-button v-if="!isLoggedIn" class="login-trigger" type="primary" @click="loginOpen = true">登录</a-button>
-      <a-dropdown v-else>
-        <a class="login-user" @click.prevent>
-           {{ user.username }}
-        </a>
-        <template #overlay>
-          <a-menu>
-            <a-menu-item>
-              <a href="javascript:;">个人中心</a>
-            </a-menu-item>
-            <a-menu-item>
-              <a href="javascript:;" @click="layoutHandler">退出登录</a>
-            </a-menu-item>
-          </a-menu>
-        </template>
-      </a-dropdown>
+      <div class="header-actions">
+        <a-button class="theme-toggle" @click="toggleTheme">
+          {{ isDark ? '浅色模式' : '深色模式' }}
+        </a-button>
+        <a-button v-if="!isLoggedIn" class="login-trigger" type="primary" @click="loginOpen = true">登录</a-button>
+        <a-dropdown v-else>
+          <a class="login-user" @click.prevent>
+             {{ user.username }}
+          </a>
+          <template #overlay>
+            <a-menu>
+              <a-menu-item>
+                <a href="javascript:;">个人中心</a>
+              </a-menu-item>
+              <a-menu-item>
+                <a href="javascript:;" @click="layoutHandler">退出登录</a>
+              </a-menu-item>
+            </a-menu>
+          </template>
+        </a-dropdown>
+      </div>
     </header>
 
     <!-- 核心对话区 -->
@@ -89,7 +94,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import ProductCard from '@/components/ProductCard.vue'
 import LoginDialog from '@/components/LoginDialog.vue'
@@ -99,6 +104,8 @@ import { message,Modal } from 'ant-design-vue'
 
 const userStore = useUserStore()
 const { user,isLoggedIn } = storeToRefs(userStore)
+const isDark = inject('isDark')
+const toggleTheme = inject('toggleTheme')
 const inputText = ref('')
 const loading = ref(false)
 const loginOpen = ref(false)
@@ -224,7 +231,7 @@ function scrollToBottom() {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #f5f6f8;
+  background: var(--app-page-bg);
 }
 
 /* 顶部 */
@@ -232,16 +239,22 @@ function scrollToBottom() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
+  background: var(--app-surface);
   padding: 14px 24px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--app-border);
   flex-shrink: 0;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .login-trigger {
   flex-shrink: 0;
 }
 .login-user {
   padding-right:10px;
+  color: var(--app-text);
 }
 .brand .logo {
   font-size: 20px;
@@ -277,7 +290,7 @@ function scrollToBottom() {
 .empty-tip {
   text-align: center;
   margin-top: 12vh;
-  color: #666;
+  color: var(--app-text-secondary);
 }
 .empty-tip h2 {
   font-size: 24px;
@@ -319,7 +332,7 @@ function scrollToBottom() {
 }
 .bubble {
   max-width: 640px;
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 12px;
   padding: 12px 16px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
@@ -328,7 +341,7 @@ function scrollToBottom() {
 .reply-text {
   white-space: pre-wrap;
   word-break: break-word;
-  color: #333;
+  color: var(--app-text);
   font-size: 15px;
 }
 
@@ -338,15 +351,15 @@ function scrollToBottom() {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  border-top: 1px dashed #eee;
+  border-top: 1px dashed var(--app-border);
   padding-top: 12px;
 }
 
 /* 输入区 */
 .input-area {
   flex-shrink: 0;
-  background: #fff;
-  border-top: 1px solid #eee;
+  background: var(--app-surface);
+  border-top: 1px solid var(--app-border);
   padding: 12px 24px 16px;
 }
 .input-box {

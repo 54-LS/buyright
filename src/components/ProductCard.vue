@@ -47,10 +47,10 @@ const goBuy = () => {
 
 <style scoped>
 .product-card {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #eee;
+  border: 1px solid var(--app-border);
   transition: box-shadow 0.2s;
   width: 100%;
   max-width: 240px;
@@ -61,7 +61,7 @@ const goBuy = () => {
 .card-img-wrap {
   position: relative;
   padding-top: 100%; /* 正方形 */
-  background: #f7f8fa;
+  background: var(--app-soft-bg);
 }
 .card-img {
   position: absolute;
@@ -87,7 +87,7 @@ const goBuy = () => {
 .card-name {
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--app-text);
   margin: 0 0 6px;
   white-space: nowrap;
   overflow: hidden;
@@ -115,7 +115,7 @@ const goBuy = () => {
 .rating {
   margin-left: auto;
   font-size: 12px;
-  color: #666;
+  color: var(--app-text-secondary);
 }
 .card-foot {
   display: flex;
