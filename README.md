@@ -38,17 +38,25 @@
 | 认证 | JWT 存 HttpOnly Cookie · cookie-parser · scrypt 密码哈希 |
 | 数据 | 自建数码 mock(6 大品类,约 50 条,美元计价) |
 
-## 本地运行(需要两个终端)
+## 本地运行
+
+### Windows 一键启动
+
+首次运行前请安装 **Node.js LTS**(自带 npm)。在项目根目录双击 `start.bat`，脚本会在依赖缺失时根据锁文件自动安装前后端依赖，并分别打开后端和前端终端；启动器窗口会显示检查进度及服务地址，最后按任意键关闭。前端启动后浏览器会打开 `http://localhost:5173`。
+
+默认不需要 Kimi API Key：未配置时会使用本地 mock 模式。需要使用真实 Kimi 模型时，将 `server/.env.example` 复制为 `server/.env`，再填写 `KIMI_API_KEY`。`server/.env` 已被 Git 忽略，不要提交密钥。
+
+请确保端口 `3002`(后端)和 `5173`(前端)未被其他程序占用。停止项目时，分别关闭脚本打开的前端和后端终端窗口。
+
+### 手动启动(需要两个终端)
 
 ```bash
 # 终端 1:后端(端口 3002)
 cd server
 npm install
 
-# 配置环境变量(首次)
-cp .env.example .env
-# 编辑 .env,填入 KIMI_API_KEY(申请:https://platform.kimi.com/console/api-keys)
-# JWT_SECRET 用默认值即可,生产环境务必改成随机长串
+# 可选:复制 .env.example 为 .env 并填写 KIMI_API_KEY(申请:https://platform.kimi.com/console/api-keys)
+# JWT_SECRET 开发环境可用默认值,生产环境务必改成随机长串
 
 npm run dev
 
@@ -106,4 +114,3 @@ npm run dev
 | GET | `/api/auth/me` | 获取当前登录用户 | 靠 Cookie 识别 |
 | POST | `/api/agent/chat` | AI 对话(**需登录**) | `{ text }` |
 | GET | `/api/goods/search` | 商品检索(调试用) | `?keyword=&category=&maxPrice=&sort=` |
-
